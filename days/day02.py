@@ -39,29 +39,67 @@ def part1(data):
         else:
             list.append(waypoints_v.find(p))
     return list 
-    
-
 
 def part1_sum(data):
     return sum(data)
 
+## PART 2 
 
-def part2(data):
-    ...
+# Helper loop 
+def distance(current, target):
+    # same lookup as part 1, just as a function
+    if current == "r":
+        return waypoints_r.find(target)
+    elif current == "o":
+        return waypoints_o.find(target)
+    elif current == "y":
+        return waypoints_y.find(target)
+    elif current == "g":
+        return waypoints_g.find(target)
+    elif current == "b":
+        return waypoints_b.find(target)
+    else:
+        return waypoints_v.find(target)
+
+
+
+
+def part2(text):
+    remaining = list(text.strip()) # every instruction still unused 
+    current = "r"
+    total = 0 
+
+    while remaining: 
+        best_color = remaining[0]
+        best_dist = distance(current, best_color)
+
+        for color in remaining: 
+            d = distance(current, color)
+            if d > best_dist:
+                best_dist = d 
+                best_color = color
+
+        total += best_dist
+        remaining.remove(best_color)
+        current = best_color
+    return total 
 
 
 if __name__ == "__main__":
     #test samples 
+    # for sample in (sample_1, sample_2, sample_3):
+    #     parsed = parse(sample)
+    #     distances = part1(parsed)
+    #     total = part1_sum(distances)
+    #     print(sample, "->", total)
     for sample in (sample_1, sample_2, sample_3):
-        parsed = parse(sample)
-        distances = part1(parsed)
-        total = part1_sum(distances)
-        print(sample, "->", total)
+        print(sample, "->", part2(sample))
 
 
-    # # Then the real input:
-    # input_path = Path(__file__).parent.parent / "inputs" / "day02.txt"
-    # data = parse(input_path.read_text())
-    # distances = part1(data)
-    # print("Part 1:", distances)
-    # print("Part 2:", part1_sum(distances))
+    # Then the real input:
+    input_path = Path(__file__).parent.parent / "inputs" / "day02.txt"
+    data = parse(input_path.read_text())
+    data_part_2 = input_path.read_text()
+    distances = part1(data)
+    print("Part 1:", distances)
+    print("Part 2:", part2(data_part_2))
