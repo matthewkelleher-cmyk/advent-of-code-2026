@@ -33,18 +33,45 @@ def parse(map):
 def space(matrix):
     grid = np.array(matrix)
     hash_positions = np.argwhere(grid == '#')
-    return hash_positions
 
-def is_equal(positions):
-    ...
+    trees = set()
+    for position in hash_positions:
+        row = int(position[0])
+        col = int(position[1])
+        trees.add((row, col))
+
+    return trees 
+
+def squares(trees):
+    count = 0
+
+    for first in trees:
+        for second in trees: 
+            row1 = first[0]
+            col1 = first[1]
+            row2 = second[0]
+            col2 = second[1]
+
+            if row1 == row2 and col1 < col2: 
+                side = col2 - col1 
+
+                bottom_left = (row1 + side, col1) 
+                bottom_right = (row2 + side, col2)
+
+                if bottom_left in trees and bottom_right in trees:
+                    count = count + 1 
+    return count 
+
 
 if __name__ == "__main__":
     #test samples 
-    print('1 square: ', parse(sample_1_sq))
-    print('hash position 1 square' , space(parse(sample_1_sq)))
-    print('hash positions 20 squares ', space(parse(sample_30_sq)))
+    print(squares(space(parse(sample_1_sq))))   # expect 1
+    print(squares(space(parse(sample_2_sq))))   # expect 2
+    print(squares(space(parse(sample_30_sq))))  # expect 30
 
     # Then the real input:
-    input_path = Path(__file__).parent.parent / "inputs" / "day02.txt"
-    data = parse(input_path.read_text())
-    data_part_2 = input_path.read_text()
+    input_path = Path(__file__).parent.parent / "inputs" / "day03.txt"
+    text = input_path.read_text()
+    print()
+    print(squares(space(parse(text))))
+  
